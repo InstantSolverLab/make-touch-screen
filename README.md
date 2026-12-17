@@ -4,14 +4,27 @@
 
 Taplight is an experimental prototype built with ChatGPT. It cannot detect physical contact directly. A glance in the wrong direction or a sharp sound can produce an unintended click. Start in the practice pad and use only gentle fingertip taps.
 
-## Download
+## Downloads
+
+> [!WARNING]
+> **Antivirus alerts have been reported for both desktop downloads.** Windows security software flagged `Taplight-Windows.zip` and `Taplight-Mac.zip` as a Trojan. The cause is still unknown. If your security software blocks a file, leave it quarantined. Do not disable protection, add an exclusion or run the flagged file.
+
+### Browser version for testing and calibration
+
+**[Download Taplight.zip](./Taplight.zip?raw=true)** · Windows and macOS
+
+Extract the ZIP and open its only file, `Taplight.html`, in Google Chrome or Microsoft Edge. Allow camera and microphone access when prompted. You can try both tracking modes, calibrate with nine targets, check your accuracy and use the six-tile practice pad.
+
+**Taps work only inside the demo.** This version has no native desktop helper or launcher, requires no Python installation and cannot click in other apps. Antivirus software may still flag the ZIP or HTML file. If it does, leave the file blocked.
+
+### Desktop versions for native mouse clicks
+
+These experimental packages include a helper that can send clicks to other applications. **We recommend waiting for the reported detections to be resolved before using either desktop package.**
 
 | Platform | ZIP | Desktop launcher | Requirements |
 | --- | --- | --- | --- |
 | Windows 10 or 11, x64 | [Download for Windows](./Taplight-Windows.zip?raw=true) | `Start Taplight.cmd` | Python runtime included |
 | macOS, Intel or Apple silicon | [Download for Mac](./Taplight-Mac.zip?raw=true) | `Start Taplight.command` | Python 3.9+ and Accessibility permission for desktop clicks |
-
-**Just want to try it?** Extract either ZIP and open `Taplight.html` in a current version of Google Chrome or Microsoft Edge. This runs the practice pad without the desktop helper, a Python installation or permission to control other apps. Download the file before opening it. GitHub’s file preview cannot run the demo.
 
 ## Choose your camera
 
@@ -44,7 +57,7 @@ Extract the entire ZIP. Keep the `runtime` folder beside the other files. Double
 ### macOS
 
 1. For desktop mode, install [Python 3 for macOS](https://www.python.org/downloads/macos/) if needed. No pip packages are required.
-2. Review the launcher and helper before running them. Double-click `Start Taplight.command` in the extracted folder. The launcher is unsigned. If your Mac blocks it, you can still use the HTML practice pad.
+2. Review the launcher and helper before running them. Double-click `Start Taplight.command` in the extracted folder. The launcher is unsigned. If your Mac blocks it, leave it blocked.
 3. To enable clicks, open **System Settings → Privacy & Security → Accessibility**. Add or enable the terminal app running the helper, usually Terminal. Quit and reopen Terminal and relaunch Taplight. This permission is broad and can be removed after testing. See [Apple’s Accessibility permission guide](https://support.apple.com/guide/mac-help/mh43185/mac).
 4. If your function keys control media playback, use **Fn + F8**. If macOS requests Input Monitoring for the shortcut, review [Apple’s Input Monitoring guide](https://support.apple.com/guide/mac-help/mchl4cedafb6/mac) before deciding whether to allow it.
 
@@ -65,7 +78,7 @@ Close the console or press **Ctrl+C** in it to shut down the helper. Click **Sto
 | Preview is blank | Check browser and system camera permissions. Close other programs using the camera. |
 | Taps are missed or triggered by speech | Select the laptop mic, mute speakers and adjust sensitivity in a quiet room. Some microphones filter out tapping sounds. |
 | The finger marker lags | Adjust **Camera delay** before recalibrating. Wireless cameras may need a larger delay. |
-| No desktop option | Start through the OS launcher, use the primary display, check the score and try a current Chrome or Edge browser. |
+| No desktop option | This is expected in the standalone browser version. Desktop clicks require the native helper. |
 | F8 starts a session but clicks are ignored | Wait a second, release modifier keys, stop moving the mouse and try a normal window with large controls. Some Mac apps do not expose enough window information for the safety check. |
 
 ## How it works and privacy
@@ -78,4 +91,4 @@ Taplight processes camera frames and audio on your computer and does not save re
 
 The browser workflow and helper safeguards have been tested with simulated inputs. Native desktop clicks and physical tracking accuracy still need verification on real Windows and Mac hardware. The tutorial’s simulated scores are examples, not accuracy guarantees.
 
-Each ZIP includes the HTML app, helper source, launcher, tests and third-party notices. MediaPipe credits are in `ThirdParty.txt`. The Windows runtime includes its own license.
+Each desktop ZIP includes the HTML app, helper source, launcher, tests and third-party notices. MediaPipe credits are in `ThirdParty.txt`. The Windows runtime includes its own license.
